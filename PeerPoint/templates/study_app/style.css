@@ -1,0 +1,216 @@
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #f8f9fa !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+
+        .main-content {
+            min-height: calc(100vh - 76px);
+            background: linear-gradient(120deg, #dff9fb 0%, #ffeaa7 100%);
+            padding: 20px 0;
+        }
+
+        .side-panel {
+            position: fixed;
+            top: 76px;
+            right: -350px;
+            width: 350px;
+            height: calc(100vh - 76px);
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .side-panel.open {
+            right: 0;
+        }
+
+        .side-panel-toggle {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(232,67,147,0.3);
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .side-panel-toggle:hover {
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            transform: scale(1.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(116,185,255,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(116,185,255,0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(116,185,255,0.4);
+        }
+
+        .difficulty-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .difficulty-beginner {
+            background: linear-gradient(135deg, #81ecec 0%, #00cec9 100%);
+            color: #006461;
+        }
+
+        .difficulty-intermediate {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #8b6914;
+        }
+
+        .difficulty-advanced {
+            background: linear-gradient(135deg, #fab1a0 0%, #e17055 100%);
+            color: #8b2635;
+        }
+
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #74b9ff 0%, #fd79a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid #dfe6e9;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff5f0 100%);
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.own {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.other {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #2d3436;
+            margin-right: auto;
+        }
+
+        .btn-outline-secondary {
+            border-color: #74b9ff;
+            color: #74b9ff;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #74b9ff;
+            border-color: #74b9ff;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #00cec9 0%, #00b894 100%);
+        }
+
+        .btn-outline-primary {
+            border-color: #fd79a8;
+            color: #fd79a8;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #fd79a8;
+            border-color: #fd79a8;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d1f2eb 0%, #a7f3d0 100%);
+            color: #047857;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+            color: #dc2626;
+        }
+
+        .input-group .form-control {
+            border: 2px solid #dfe6e9;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .input-group .btn {
+            border-radius: 0 8px 8px 0;
+        }

@@ -1,0 +1,77 @@
+{% extends './base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-book-open me-2"></i>Available Quiz Courses
+        </h2>
+
+        <!-- Search and Filter Form -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" class="row g-3">
+                    <div class="col-md-6">
+                        <label for="search" class="form-label">Search Courses</label>
+                        <input type="text" class="form-control" id="search" name="search"
+                               value="{{ search_query }}" placeholder="Search by name or description...">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="difficulty" class="form-label">Difficulty Level</label>
+                        <select class="form-control" id="difficulty" name="difficulty">
+                            <option value="">All Levels</option>
+                            {% for value, label in difficulty_choices %}
+                                <option value="{{ value }}" {% if difficulty_filter == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-1"></i>Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">{{ course.name }}</h5>
+                <span class="difficulty-badge difficulty-{{ course.difficulty }}">
+                    {{ course.get_difficulty_display }}
+                </span>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="card-text">{{ course.description|default:"No description available." }}</p>
+                <div class="mt-auto">
+                    <small class="text-muted d-block mb-2">
+                        <i class="fas fa-clock me-1"></i>Created {{ course.created_at|date:"M d, Y" }}
+                    </small>
+                    <a href="{% url 'quiz' course.id %}" class="btn btn-primary w-100">
+                        <i class="fas fa-play-circle me-2"></i>Start Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5>No courses found</h5>
+                <p class="text-muted">Try adjusting your search criteria or check back later for new courses.</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

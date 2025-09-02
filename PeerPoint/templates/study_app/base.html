@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #f8f9fa !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+
+        .main-content {
+            min-height: calc(100vh - 76px);
+            background: linear-gradient(120deg, #dff9fb 0%, #ffeaa7 100%);
+            padding: 20px 0;
+        }
+
+        .side-panel {
+            position: fixed;
+            top: 76px;
+            right: -350px;
+            width: 350px;
+            height: calc(100vh - 76px);
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .side-panel.open {
+            right: 0;
+        }
+
+        .side-panel-toggle {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(232,67,147,0.3);
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .side-panel-toggle:hover {
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            transform: scale(1.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(116,185,255,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(116,185,255,0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(116,185,255,0.4);
+        }
+
+        .difficulty-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .difficulty-beginner {
+            background: linear-gradient(135deg, #81ecec 0%, #00cec9 100%);
+            color: #006461;
+        }
+
+        .difficulty-intermediate {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #8b6914;
+        }
+
+        .difficulty-advanced {
+            background: linear-gradient(135deg, #fab1a0 0%, #e17055 100%);
+            color: #8b2635;
+        }
+
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #74b9ff 0%, #fd79a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid #dfe6e9;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff5f0 100%);
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.own {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.other {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #2d3436;
+            margin-right: auto;
+        }
+
+        .btn-outline-secondary {
+            border-color: #74b9ff;
+            color: #74b9ff;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #74b9ff;
+            border-color: #74b9ff;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #00cec9 0%, #00b894 100%);
+        }
+
+        .btn-outline-primary {
+            border-color: #fd79a8;
+            color: #fd79a8;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #fd79a8;
+            border-color: #fd79a8;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d1f2eb 0%, #a7f3d0 100%);
+            color: #047857;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+            color: #dc2626;
+        }
+
+        .input-group .form-control {
+            border: 2px solid #dfe6e9;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .input-group .btn {
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'quiz_courses' %}">
+                <i class="fas fa-graduation-cap me-2"></i>Study App
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'quiz_courses' %}">
+                            <i class="fas fa-question-circle me-1"></i>Quizzes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'community' %}">
+                            <i class="fas fa-users me-1"></i>Community
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>{{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'user_archive' %}">My Archive</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <button class="side-panel-toggle" onclick="toggleSidePanel()">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <div class="side-panel" id="sidePanel">
+        <div class="p-4">
+            <h5 class="mb-4">Study Tools</h5>
+
+            <div class="mb-4">
+                <h6><i class="fas fa-clock me-2"></i>Pomodoro Timer</h6>
+                <div id="pomodoroDisplay" class="timer-display">25:00</div>
+                <button class="btn btn-primary btn-sm w-100 mb-2" onclick="startPomodoro()">
+                    Start Timer
+                </button>
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetPomodoro()">
+                    Reset
+                </button>
+            </div>
+
+            <hr>
+
+            <div class="mb-4">
+                <h6><i class="fas fa-robot me-2"></i>AI Study Assistant</h6>
+                <div class="chat-messages" id="aiChatMessages">
+                    <div class="message other">
+                        <small class="text-muted">AI Assistant</small><br>
+                        Hi! I'm here to help you with your studies. Ask me anything!
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="aiChatInput" placeholder="Ask a question...">
+                    <button class="btn btn-primary" onclick="sendAIMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('open');
+        }
+
+        let pomodoroInterval;
+        let pomodoroTime = 25 * 60; // 25 minutes in seconds
+        let isRunning = false;
+
+        function startPomodoro() {
+            if (isRunning) return;
+
+            isRunning = true;
+            pomodoroInterval = setInterval(() => {
+                pomodoroTime--;
+                updatePomodoroDisplay();
+
+                if (pomodoroTime <= 0) {
+                    clearInterval(pomodoroInterval);
+                    isRunning = false;
+                    alert('Pomodoro session completed! Time for a break.');
+                    resetPomodoro();
+                }
+            }, 1000);
+        }
+
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            isRunning = false;
+            pomodoroTime = 25 * 60;
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(pomodoroTime / 60);
+            const seconds = pomodoroTime % 60;
+            document.getElementById('pomodoroDisplay').textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function sendAIMessage() {
+            const input = document.getElementById('aiChatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Add user message
+            addChatMessage(message, true);
+            input.value = '';
+
+            // Send to backend and add AI response
+            fetch('{% url "ai_chat" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: `message=${encodeURIComponent(message)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                addChatMessage(data.response, false);
+            })
+            .catch(error => {
+                addChatMessage('Sorry, I encountered an error. Please try again.', false);
+            });
+        }
+
+        function addChatMessage(message, isUser) {
+            const messagesContainer = document.getElementById('aiChatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'own' : 'other'}`;
+
+            if (!isUser) {
+                messageDiv.innerHTML = `<small class="text-muted">AI Assistant</small><br>${message}`;
+            } else {
+                messageDiv.innerHTML = `<small class="text-muted">You</small><br>${message}`;
+            }
+
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        document.getElementById('aiChatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendAIMessage();
+            }
+        });
+
+        function addToArchive(questionId) {
+            fetch(`/add-to-archive/${questionId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const btn = document.querySelector(`[onclick="addToArchive(${questionId})"]`);
+                    if (btn) {
+                        btn.innerHTML = '<i class="fas fa-check"></i> Archived';
+                        btn.classList.remove('btn-outline-primary');
+                        btn.classList.add('btn-success');
+                        btn.disabled = true;
+                    }
+                }
+            });
+        }
+    </script>
+
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>

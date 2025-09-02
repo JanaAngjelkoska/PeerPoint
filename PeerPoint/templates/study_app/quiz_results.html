@@ -1,0 +1,68 @@
+
+<!-- templates/PeerPointApp/quiz_results.html -->
+{% extends './base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <h4>Quiz Results</h4>
+                <h5 class="text-muted">{{ course.name }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="display-4 mb-2">
+                        {% widthratio score total_questions 100 %}%
+                    </div>
+                    <h5>Score: {{ score }} out of {{ total_questions }}</h5>
+                    {% if score == total_questions %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-trophy me-2"></i>Perfect Score! Excellent work!
+                        </div>
+                    {% elif score >= total_questions|mul:0.8 %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-star me-2"></i>Great job! You're doing well!
+                        </div>
+                    {% elif score >= total_questions|mul:0.6 %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-thumbs-up me-2"></i>Good effort! Keep studying!
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-book me-2"></i>Keep practicing! You'll improve!
+                        </div>
+                    {% endif %}
+                </div>
+
+                <h6 class="mb-3">Review Your Answers:</h6>
+                {% for question in questions %}
+                <div class="mb-3 p-3 border rounded">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6>Question {{ forloop.counter }}</h6>
+                        {% if user_answers|get_item:question.id|lower == question.correct_answer|lower %}
+                            <span class="badge bg-success">Correct</span>
+                        {% else %}
+                            <span class="badge bg-danger">Incorrect</span>
+                        {% endif %}
+                    </div>
+
+                    <p class="fw-bold">{{ question.text }}</p>
+                    <p><strong>Your Answer:</strong> {{ user_answers|get_item:question.id|default:"Not answered" }}</p>
+                    <p><strong>Correct Answer:</strong> {{ question.correct_answer }}</p>
+                </div>
+                {% endfor %}
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'quiz_courses' %}" class="btn btn-primary me-2">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Courses
+                    </a>
+                    <a href="{% url 'quiz' course.id %}" class="btn btn-outline-primary">
+                        <i class="fas fa-redo me-2"></i>Retake Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

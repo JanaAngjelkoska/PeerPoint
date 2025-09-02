@@ -1,0 +1,165 @@
+{% extends './base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-users me-2"></i>Study Community
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-comments me-2"></i>Your Study Groups</h5>
+            </div>
+            <div class="card-body">
+                {% for group in groups %}
+                <div class="d-flex justify-content-between align-items-center p-3 border rounded mb-3">
+                    <div>
+                        <h6 class="mb-1">{{ group.name }}</h6>
+                        <small class="text-muted">
+                            <i class="fas fa-users me-1"></i>{{ group.members.count }} members
+                            • Created {{ group.created_at|date:"M d, Y" }}
+                        </small>
+                        {% if group.description %}
+                        <p class="mb-0 mt-2 text-muted">{{ group.description }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'group_chat' group.id %}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-comments me-1"></i>Chat
+                        </a>
+                        <button class="btn btn-outline-success btn-sm" onclick="startVideoCall({{ group.id }})">
+                            <i class="fas fa-video me-1"></i>Video
+                        </button>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-4">
+                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                    <h6>You're not in any study groups yet</h6>
+                    <p class="text-muted">Join or create a study group to connect with other learners!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-search me-2"></i>Discover Groups</h6>
+            </div>
+            <div class="card-body">
+                <!-- Sample groups to join - you can make this dynamic -->
+                <div class="mb-3 p-2 border rounded">
+                    <h6 class="mb-1">Mathematics Study Circle</h6>
+                    <small class="text-muted">15 members • Math & Calculus</small>
+                    <br>
+                    <button class="btn btn-outline-primary btn-sm mt-2" onclick="joinGroup(1)">
+                        <i class="fas fa-plus me-1"></i>Join
+                    </button>
+                </div>
+
+                <div class="mb-3 p-2 border rounded">
+                    <h6 class="mb-1">Science Enthusiasts</h6>
+                    <small class="text-muted">8 members • Physics & Chemistry</small>
+                    <br>
+                    <button class="btn btn-outline-primary btn-sm mt-2" onclick="joinGroup(2)">
+                        <i class="fas fa-plus me-1"></i>Join
+                    </button>
+                </div>
+
+                <div class="mb-3 p-2 border rounded">
+                    <h6 class="mb-1">Programming Together</h6>
+                    <small class="text-muted">23 members • Web Development</small>
+                    <br>
+                    <button class="btn btn-outline-primary btn-sm mt-2" onclick="joinGroup(3)">
+                        <i class="fas fa-plus me-1"></i>Join
+                    </button>
+                </div>
+
+                <button class="btn btn-success btn-sm w-100 mt-3" onclick="createNewGroup()">
+                    <i class="fas fa-plus-circle me-1"></i>Create New Group
+                </button>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6><i class="fas fa-chart-line me-2"></i>Your Study Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="h4 text-primary">{{ groups|length }}</div>
+                        <small class="text-muted">Groups Joined</small>
+                    </div>
+                    <div class="col-6">
+                        <div class="h4 text-success">--</div>
+                        <small class="text-muted">Study Sessions</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video Call Modal -->
+<div class="modal fade" id="videoCallModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Video Call</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="bg-dark text-white p-5 rounded mb-3" style="min-height: 300px;">
+                    <i class="fas fa-video fa-3x mb-3"></i>
+                    <h5>Video Call Simulation</h5>
+                    <p>This would be your video call interface</p>
+                    <div class="btn-group mt-3">
+                        <button class="btn btn-success">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="btn btn-danger" data-bs-dismiss="modal">
+                            <i class="fas fa-phone-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                <small class="text-muted">Video calling functionality would be integrated here</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function startVideoCall(groupId) {
+        const modal = new bootstrap.Modal(document.getElementById('videoCallModal'));
+        modal.show();
+    }
+
+    function joinGroup(groupId) {
+        // Simulate joining a group
+        alert(`Joining group ${groupId}... (This would redirect to the actual join functionality)`);
+        // In real implementation: window.location.href = `/join-group/${groupId}/`;
+    }
+
+    function createNewGroup() {
+        const groupName = prompt("Enter the name for your new study group:");
+        if (groupName) {
+            alert(`Creating group "${groupName}"... (This would redirect to group creation form)`);
+            // In real implementation: redirect to group creation form
+        }
+    }
+</script>
+{% endblock %}
+

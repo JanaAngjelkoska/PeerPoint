@@ -1,0 +1,153 @@
+<!-- templates/PeerPointApp/user_archive.html -->
+{% extends './base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-archive me-2"></i>My Question Archive
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        {% if archived_questions %}
+            {% for archived in archived_questions %}
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-primary me-2">{{ archived.question.get_question_type_display }}</span>
+                        <small class="text-muted">
+                            Archived {{ archived.archived_at|date:"M d, Y H:i" }}
+                        </small>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-danger btn-sm" onclick="removeFromArchive({{ archived.id }})">
+                            <i class="fas fa-trash me-1"></i>Remove
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3">{{ archived.question.text }}</h6>
+
+                    {% if archived.question.question_type == 'mcq' %}
+                        <div class="mb-3">
+                            <small class="text-muted fw-bold">Options:</small>
+                            <ul class="list-unstyled mt-2">
+                                {% for option in archived.question.options %}
+                                <li class="mb-1">
+                                    <span class="badge bg-light text-dark me-2">{{ forloop.counter }}</span>
+                                    {{ option }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <div class="alert alert-success">
+                        <small class="fw-bold">Correct Answer:</small> {{ archived.question.correct_answer }}
+                    </div>
+
+                    {% if archived.question.quiz %}
+                    <small class="text-muted">
+                        <i class="fas fa-book me-1"></i>
+                        From: {{ archived.question.quiz.course.name }} - {{ archived.question.quiz.title }}
+                    </small>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-archive fa-3x text-muted mb-3"></i>
+                <h5>Your archive is empty</h5>
+                <p class="text-muted mb-4">
+                    Start taking quizzes and archive interesting questions to build your personal study collection!
+                </p>
+                <a href="{% url 'quiz_courses' %}" class="btn btn-primary">
+                    <i class="fas fa-play-circle me-2"></i>Take a Quiz
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if archived_questions %}
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-chart-pie me-2"></i>Archive Statistics</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center mb-3">
+                    <div class="col-12">
+                        <div class="h3 text-primary">{{ archived_questions|length }}</div>
+                        <small class="text-muted">Total Questions</small>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted fw-bold">Question Types:</small>
+                    <div class="mt-2">
+                        {% regroup archived_questions by question.question_type as question_types %}
+                        {% for type in question_types %}
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>{{ type.grouper|capfirst }}</small>
+                            <span class="badge bg-secondary">{{ type.list|length }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted fw-bold">Recent Activity:</small>
+                    <div class="mt-2">
+                        {% for archived in archived_questions|slice:":3" %}
+                        <div class="small text-muted mb-1">
+                            <i class="fas fa-plus-circle me-1"></i>
+                            {{ archived.archived_at|date:"M d" }} - {{ archived.question.text|truncatechars:30 }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6><i class="fas fa-lightbulb me-2"></i>Study Tips</h6>
+            </div>
+            <div class="card-body">
+                <div class="small">
+                    <div class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Review archived questions regularly
+                    </div>
+                    <div class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Share questions with study groups
+                    </div>
+                    <div class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Create your own practice sessions
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function removeFromArchive(archivedId) {
+        if (confirm('Are you sure you want to remove this question from your archive?')) {
+            alert('Question removed from archive (this would be implemented with an actual API call)');
+            // location.reload(); // Reload to update the list
+        }
+    }
+</script>
+{% endblock %}
